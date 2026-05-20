@@ -1,0 +1,255 @@
+:root {
+    --primary-color: #00f3ff;
+    --secondary-color: #bc13fe;
+    --bg-dark: #050505;
+    --glass-bg: rgba(255, 255, 255, 0.05);
+    --font-main: 'Orbitron', sans-serif;
+    --font-secondary: 'Rajdhani', sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--bg-dark);
+    color: white;
+    font-family: var(--font-main);
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    position: relative;
+}
+
+/* Orqa fon panjarasi (Grid) */
+.background-grid {
+    position: absolute;
+    width: 200%;
+    height: 200%;
+    background-image: 
+        linear-gradient(rgba(0, 243, 255, 0.1) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 243, 255, 0.1) 1px, transparent 1px);
+    background-size: 50px 50px;
+    transform: perspective(500px) rotateX(60deg) translateY(-100px) translateZ(-200px);
+    animation: gridMove 20s linear infinite;
+    z-index: -1;
+}
+
+@keyframes gridMove {
+    0% { transform: perspective(500px) rotateX(60deg) translateY(0) translateZ(-200px); }
+    100% { transform: perspective(500px) rotateX(60deg) translateY(50px) translateZ(-200px); }
+}
+
+.dashboard-container {
+    width: 100%;
+    max-width: 500px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 30px;
+}
+
+/* Yuqori panel */
+.top-bar {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    font-family: var(--font-secondary);
+    font-size: 0.9rem;
+    color: rgba(255, 255, 255, 0.7);
+    border-bottom: 1px solid rgba(0, 243, 255, 0.3);
+    padding-bottom: 10px;
+}
+
+.mode-indicator {
+    color: var(--secondary-color);
+    font-weight: bold;
+    text-shadow: 0 0 10px var(--secondary-color);
+    animation: pulse 2s infinite;
+}
+
+/* Asosiy Spidometr */
+.main-gauge {
+    position: relative;
+    width: 300px;
+    height: 300px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.gauge-svg {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    transform: rotate(135deg); /* 270 graduslik burchak uchun */
+}
+
+.bg-ring {
+    fill: none;
+    stroke: rgba(255, 255, 255, 0.1);
+    stroke-width: 15;
+    stroke-linecap: round;
+}
+
+.progress-ring {
+    fill: none;
+    stroke: url(#neonGradient);
+    stroke-width: 15;
+    stroke-linecap: round;
+    stroke-dasharray: 754; /* 2 * PI * 120 (radius 120 deb olinsa, lekin bizda 160) */
+    /* R = 160 -> C = 2 * 3.14159 * 160 ≈ 1005 */
+    stroke-dasharray: 1005; 
+    stroke-dashoffset: 1005; /* To'liq yashirin */
+    transition: stroke-dashoffset 0.1s ease-out;
+    filter: url(#glow);
+}
+
+.center-info {
+    text-align: center;
+    z-index: 2;
+}
+
+.speed-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+#speedValue {
+    font-size: 5rem;
+    font-weight: 900;
+    line-height: 1;
+    background: linear-gradient(to bottom, #fff, #aaa);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.unit {
+    font-size: 1rem;
+    color: var(--primary-color);
+    letter-spacing: 2px;
+}
+
+.rpm-box {
+    margin-top: 10px;
+    font-family: var(--font-secondary);
+    color: #888;
+    font-size: 1.2rem;
+}
+
+#rpmValue {
+    color: var(--secondary-color);
+    margin-left: 5px;
+}
+
+/* Dekorativ ticks */
+.ticks .tick {
+    position: absolute;
+    width: 2px;
+    height: 10px;
+    background: rgba(255, 255, 255, 0.3);
+    left: 50%;
+    top: 10px;
+    transform-origin: 50% 140px; /* Markazdan hisoblash */
+}
+.tick-1 { transform: translateX(-50%) rotate(-45deg); }
+.tick-2 { transform: translateX(-50%) rotate(0deg); }
+.tick-3 { transform: translateX(-50%) rotate(45deg); }
+
+/* Pastki panel */
+.bottom-panel {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.stats {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+}
+
+.stat-card {
+    flex: 1;
+    background: var(--glass-bg);
+    padding: 15px;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    text-align: center;
+    backdrop-filter: blur(5px);
+}
+
+.stat-card label {
+    display: block;
+    font-size: 0.8rem;
+    color: #888;
+    margin-bottom: 5px;
+    font-family: var(--font-secondary);
+}
+
+.stat-card span {
+    font-size: 1.2rem;
+    color: var(--primary-color);
+}
+
+.controls {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+}
+
+.ctrl-btn {
+    background: rgba(0, 243, 255, 0.1);
+    border: 1px solid var(--primary-color);
+    color: var(--primary-color);
+    padding: 15px 25px;
+    border-radius: 50px;
+    cursor: pointer;
+    font-family: var(--font-main);
+    font-weight: bold;
+    transition: all 0.3s;
+    box-shadow: 0 0 10px rgba(0, 243, 255, 0.2);
+}
+
+.ctrl-btn:hover {
+    background: var(--primary-color);
+    color: black;
+    box-shadow: 0 0 20px var(--primary-color);
+}
+
+.auto-btn {
+    border-color: var(--secondary-color);
+    color: var(--secondary-color);
+    background: rgba(188, 19, 254, 0.1);
+}
+
+.auto-btn:hover {
+    background: var(--secondary-color);
+    color: white;
+    box-shadow: 0 0 20px var(--secondary-color);
+}
+
+.active {
+    background: var(--secondary-color) !important;
+    color: white !important;
+}
+
+@keyframes pulse {
+    0% { opacity: 1; }
+    50% { opacity: 0.5; }
+    100% { opacity: 1; }
+}
+
+/* Mobil moslashuv */
+@media (max-width: 400px) {
+    .main-gauge { width: 250px; height: 250px; }
+    #speedValue { font-size: 4rem; }
+    .ctrl-btn { padding: 10px 15px; font-size: 0.9rem; }
+}
